@@ -1,6 +1,8 @@
 package com.wellsfargo.counselor.entity;
 
 
+import java.time.LocalDateTime;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -27,17 +29,28 @@ public class Advisor {
 
     @Column(nullable = false)
     private String email;
+    
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
+    private String lastActionBy;
+    private boolean active;
 
     protected Advisor() {
 
     }
 
-    public Advisor(String firstName, String lastName, String address, String phone, String email) {
+    public Advisor(String firstName, String lastName, String address, String phone, String email,
+		    		LocalDateTime createdAt, LocalDateTime updatedAt,
+		            String lastActionBy, boolean active) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.address = address;
         this.phone = phone;
         this.email = email;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
+        this.lastActionBy = lastActionBy;
+        this.active = active;
     }
 
     public Long getAdvisorId() {
@@ -82,5 +95,37 @@ public class Advisor {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+    
+    public LocalDateTime getCreatedAt() { 
+    	return createdAt; 
+    }
+    
+    public void setCreatedAt(LocalDateTime createdAt) { 
+    	this.createdAt = createdAt; 
+    }
+    
+    public LocalDateTime getUpdatedAt() { 
+    	return updatedAt; 
+    }
+    
+    public void setUpdatedAt(LocalDateTime updatedAt) { 
+    	this.updatedAt = updatedAt; 
+    }
+    
+    public String getLastActionBy() { 
+    	return lastActionBy; 
+    }
+    
+    public void setLastActionBy(String lastActionBy) { 
+    	this.lastActionBy = lastActionBy; 
+    }
+    
+    public boolean isActive() { 
+    	return active; 
+    }
+    
+    public void setActive(boolean active) { 
+    	this.active = active; 
     }
 }
